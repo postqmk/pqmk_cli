@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 
 from milc import cli
-from qmk_cli.helpers import is_qmk_firmware, is_qmk_userspace
+from pqmk_cli.helpers import is_qmk_firmware, is_qmk_userspace
 
 
 @cli.argument('var', arg_only=True, default=None, nargs='?', help='Optional variable to query')
@@ -13,6 +13,8 @@ def env(cli):
     home = os.environ.get('QMK_HOME', "")
     userspace = os.environ.get('QMK_USERSPACE', "")
     data = {
+        'PQMK_HOME': os.environ.get('PQMK_HOME', ""),
+        'PQMK_USERSPACE': os.environ.get('PQMK_USERSPACE', ""),
         'QMK_HOME': home,
         'QMK_FIRMWARE': home if is_qmk_firmware(Path(home)) else "",
         'QMK_USERSPACE': userspace if is_qmk_userspace(Path(userspace)) else "",

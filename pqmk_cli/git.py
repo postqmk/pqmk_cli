@@ -4,9 +4,9 @@ import subprocess
 
 from milc import cli
 
-default_repo = 'qmk_firmware'
-default_fork = 'qmk/' + default_repo
-default_branch = 'master'
+default_repo = 'pqmk_firmware'
+default_fork = 'postqmk/' + default_repo
+default_branch = 'main'
 
 
 def git_clone(url, destination, branch):

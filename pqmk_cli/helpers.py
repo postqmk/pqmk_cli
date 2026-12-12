@@ -65,13 +65,13 @@ def find_qmk_firmware():
     if cli.config.user.qmk_home:
         return Path(cli.config.user.qmk_home).expanduser().resolve()
 
-    if 'QMK_HOME' in os.environ:
-        path = Path(os.environ['QMK_HOME']).expanduser()
+    if 'PQMK_HOME' in os.environ:
+        path = Path(os.environ['PQMK_HOME']).expanduser()
         if path.exists():
             return path.resolve()
         return path
 
-    return Path.home() / 'qmk_firmware'
+    return Path.home() / 'pqmk_firmware'
 
 
 @lru_cache(maxsize=1)
@@ -108,8 +108,8 @@ def find_qmk_userspace():
     if in_qmk_userspace():
         return in_qmk_userspace()
 
-    if 'QMK_USERSPACE' in os.environ:
-        path = Path(os.environ['QMK_USERSPACE']).expanduser()
+    if 'PQMK_USERSPACE' in os.environ:
+        path = Path(os.environ['PQMK_USERSPACE']).expanduser()
         if path.exists():
             return path.resolve()
         return path
@@ -117,7 +117,7 @@ def find_qmk_userspace():
     if cli.config.user.overlay_dir:
         return Path(cli.config.user.overlay_dir).expanduser().resolve()
 
-    return Path.home() / 'qmk_userspace'
+    return Path.home() / 'pqmk_userspace'
 
 
 @lru_cache(maxsize=1)

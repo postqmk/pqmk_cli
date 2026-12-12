@@ -6,10 +6,10 @@ permissions:
 on:
   push:
     branches:
-    - master
+    - main
   pull_request:
     paths:
-    - 'qmk_cli/**'
+    - 'pqmk_cli/**'
     - 'pyproject.toml'
     - '.github/workflows/cli_lint.yml'
 
@@ -38,4 +38,4 @@ jobs:
       run: ruff check --no-cache --output-format=github
 
     - name: Run format
-      run: yapf -r --diff qmk_cli
+      run: yapf -r --diff pqmk_cli

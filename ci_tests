@@ -5,8 +5,8 @@ set -e
 
 ADVANCED=false
 TMPDIR=$(mktemp -d)
-QMK_HOME="$TMPDIR/qmk_firmware"
-export QMK_HOME
+PQMK_HOME="$TMPDIR/pqmk"
+export PQMK_HOME
 
 for arg in $@; do
     if [ "$arg" = "-a" ]; then
@@ -37,13 +37,13 @@ source .ci_venv/bin/activate
 python3 -m pip install -U pip wheel
 python3 -m pip install .
 
-# Ensure that qmk works
-echo "*** Testing 'qmk clone -h'"
-qmk clone -h
-#echo "*** Testing 'qmk config -a'" # Test disabled as `milc` at least 1.6.8+ returns False and thus non-zero exit code
-#qmk config -a
-echo "*** Testing 'qmk setup -n'"
-qmk setup -n
+# Ensure that pqmk works
+echo "*** Testing 'pqmk clone -h'"
+pqmk clone -h
+#echo "*** Testing 'pqmk config -a'" # Test disabled as `milc` at least 1.6.8+ returns False and thus non-zero exit code
+#pqmk config -a
+echo "*** Testing 'pqmk setup -n'"
+pqmk setup -n
 
 echo
 echo "*** Basic tests completed successfully!"
@@ -51,8 +51,8 @@ echo "*** Basic tests completed successfully!"
 # Run advanced test if requested
 if [ $ADVANCED = true ]; then
     echo
-    echo "*** Testing 'qmk setup -y'"
-    qmk setup -y
+    echo "*** Testing 'pqmk setup -y'"
+    pqmk setup -y
 
     echo
     echo "*** Advanced tests completed successfully!"

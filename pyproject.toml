@@ -3,14 +3,14 @@ requires = ["setuptools>=82.0.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "qmk"
-version = "1.2.0"
+name = "pqmk"
+version = "0.1.0"
 license = "MIT"
 readme = "README.md"
 authors = [{name = "skullydazed", email = "skullydazed@gmail.com"}]
-description = "A program to help users work with QMK Firmware."
+description = "A program to help users work with PQMK, the post-QMK keyboard firmware."
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
+    "Development Status :: 3 - Alpha",
     "Environment :: Console",
     "Intended Audience :: Developers",
     "Intended Audience :: System Administrators",
@@ -46,13 +46,12 @@ dev = [
 ]
 
 [project.urls]
-"Bug Tracker" = "https://github.com/qmk/qmk_cli/issues"
-Documentation = "https://docs.qmk.fm/cli"
-Homepage = "https://qmk.fm/"
-Source = "https://github.com/qmk/qmk_cli/"
+"Bug Tracker" = "https://github.com/postqmk/pqmk_cli/issues"
+Homepage = "https://github.com/postqmk/pqmk_firmware"
+Source = "https://github.com/postqmk/pqmk_cli/"
 
 [project.scripts]
-qmk = "qmk_cli.script_qmk:main"
+pqmk = "pqmk_cli.script_pqmk:main"
 
 [tool.setuptools]
 include-package-data = false
@@ -63,7 +62,7 @@ find = {namespaces = false}
 [tool.ruff]
 target-version = "py39"
 
-include = ['qmk_cli/**/*.py']
+include = ['pqmk_cli/**/*.py']
 
 [tool.ruff.lint]
 select = ["E", "F", "B", "N", "W", "COM", "C901", "PGH004"]

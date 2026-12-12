@@ -1,6 +1,6 @@
 include *.md
 include *.txt
 include LICENSE
-include qmk
+include pqmk
 include release
-recursive-include qmk_cli *.py
+recursive-include pqmk_cli *.py

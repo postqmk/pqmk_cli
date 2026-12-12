@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""CLI wrapper for running QMK commands.
+"""CLI wrapper for running PQMK commands.
 
-This program can be run from anywhere, with or without a qmk_firmware repository. If a qmk_firmware repository can be located we will use that to augment our available subcommands.
+This program can be run from anywhere, with or without a PQMK firmware repository. If one can be located we will use it to augment our available subcommands.
+
+PQMK keeps its own config file (~/.config/pqmk/pqmk.ini) and reads PQMK_HOME/PQMK_USERSPACE, so it can be installed next to the `qmk` command without either affecting the other. The firmware itself still expects QMK_HOME/QMK_USERSPACE, which are exported from the PQMK values.
 """
 import os
 from pathlib import Path
@@ -30,7 +32,7 @@ def _get_default_distrib_path():
     return platformdirs.user_data_dir('qmk')
 
 
-# Ensure the QMK distribution is on the `$PATH` if present. This must be kept in sync with qmk/qmk_firmware.
+# Ensure the QMK distribution is on the `$PATH` if present. PQMK shares it with the `qmk` command, so both use the same toolchains. This must be kept in sync with the firmware.
 QMK_DISTRIB_DIR = Path(os.environ['QMK_DISTRIB_DIR'] if 'QMK_DISTRIB_DIR' in os.environ else _get_default_distrib_path())
 if QMK_DISTRIB_DIR.exists():
     os.environ['PATH'] = str(QMK_DISTRIB_DIR / 'bin') + os.pathsep + os.environ['PATH']
@@ -39,14 +41,14 @@ if QMK_DISTRIB_DIR.exists():
 if 'QMK_PATH_PREFIX' in os.environ:
     os.environ['PATH'] = os.environ['QMK_PATH_PREFIX'] + os.pathsep + os.environ['PATH']
 
-milc.cli.milc_options(version=__version__)
+milc.cli.milc_options(name='pqmk', version=__version__)
 milc.EMOJI_LOGLEVELS['INFO'] = '{fg_blue}Ψ{style_reset_all}'
 
 # These must happen after the milc.milc_options() call
 import milc.subcommand.config  # noqa: E402, must come after milc.milc_options()
 
 
-@milc.cli.entrypoint('CLI wrapper for running QMK commands.')
+@milc.cli.entrypoint('CLI wrapper for running PQMK commands.')
 def qmk_main(cli):
     """The function that gets run when there's no subcommand.
     """
@@ -76,18 +78,19 @@ def main():
     # Environment setup
     qmk_userspace = find_qmk_userspace()
     qmk_firmware = find_qmk_firmware()
+    # Values inherited for the `qmk` command must not leak into the firmware; only the PQMK ones are exported.
+    os.environ.pop('QMK_USERSPACE', None)
+    os.environ.pop('PQMK_USERSPACE', None)
     if is_qmk_userspace(qmk_userspace):
-        os.environ['QMK_USERSPACE'] = str(qmk_userspace)
-    elif 'QMK_USERSPACE' in os.environ:  # Failed to find valid userspace, including what was in the environment if specified -- wipe any environment variable if present as it's clearly invalid.
-        os.environ.pop('QMK_USERSPACE')
-    os.environ['QMK_HOME'] = str(qmk_firmware)
+        os.environ['PQMK_USERSPACE'] = os.environ['QMK_USERSPACE'] = str(qmk_userspace)
+    os.environ['PQMK_HOME'] = os.environ['QMK_HOME'] = str(qmk_firmware)
     os.environ['ORIG_CWD'] = os.getcwd()
 
-    import qmk_cli.subcommands  # noqa: F401
+    import pqmk_cli.subcommands  # noqa: F401
 
-    # Check out and initialize the qmk_firmware environment
+    # Check out and initialize the firmware environment
     if is_qmk_firmware(qmk_firmware):
-        # All subcommands are run relative to the qmk_firmware root to make it easier to use the right copy of qmk_firmware.
+        # All subcommands are run relative to the firmware root to make it easier to use the right copy of the firmware.
         os.chdir(str(qmk_firmware))
         sys.path.append(str(qmk_firmware / 'lib/python'))
 
@@ -95,8 +98,8 @@ def main():
             import qmk.cli  # noqa: F401
 
         except ImportError as e:
-            if qmk_firmware.name != 'qmk_firmware':
-                print('Warning: %s does not end in "qmk_firmware". Do you need to set QMK_HOME to "%s/qmk_firmware"?' % (qmk_firmware, qmk_firmware))
+            if qmk_firmware.name != 'pqmk_firmware':
+                print('Warning: %s does not end in "pqmk_firmware". Do you need to set PQMK_HOME to "%s/pqmk_firmware"?' % (qmk_firmware, qmk_firmware))
 
             print('Error: %s: %s', (e.__class__.__name__, e))
             print_exc()
