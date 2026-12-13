@@ -21,7 +21,7 @@ classifiers = [
     "Topic :: Software Development",
     "Topic :: Utilities",
 ]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = [
     "hid",
     "milc>=1.9.0",

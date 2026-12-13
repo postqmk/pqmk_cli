@@ -71,9 +71,9 @@ def main():
     """Setup the environment before dispatching to the entrypoint.
     """
     # Warn if they use an outdated python version
-    if sys.version_info < (3, 9):
+    if sys.version_info < (3, 10):
         print('Warning: Your Python version is out of date! Some subcommands may not work!')
-        print('Please upgrade to Python 3.9 or later.')
+        print('Please upgrade to Python 3.10 or later.')
 
     # Environment setup
     qmk_userspace = find_qmk_userspace()
