@@ -5,4 +5,5 @@ We list each subcommand here explicitly because all the reliable ways of searchi
 from . import clone  # noqa: F401
 from . import console  # noqa: F401
 from . import env  # noqa: F401
+from . import profile  # noqa: F401
 from . import setup  # noqa: F401

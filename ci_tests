@@ -38,6 +38,7 @@ python3 -m pip install -U pip wheel
 python3 -m pip install .
 
 # Ensure that pqmk works
+python3 -m unittest discover -s tests
 echo "*** Testing 'pqmk clone -h'"
 pqmk clone -h
 #echo "*** Testing 'pqmk config -a'" # Test disabled as `milc` at least 1.6.8+ returns False and thus non-zero exit code

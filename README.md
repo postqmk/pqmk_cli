@@ -20,6 +20,7 @@ The PQMK firmware still uses the `QMK_*` names internally; `pqmk` exports `QMK_H
 * Set up your build environment with `pqmk setup`
 * Use `pqmk console` to get debugging information from your keyboard(s)
 * Check that your environment is correctly set up with `pqmk doctor`
+* Profile firmware for SH68F90 keyboards with `pqmk profile`
 * Integrates with the firmware for additional functionality:
     * `pqmk compile`
     * `pqmk info`
@@ -38,6 +39,19 @@ If the firmware's Python requirements are already installed system-wide (for exa
 Then:
 
     pqmk setup
+
+## Profiling
+
+[mcc51](https://github.com/postqmk/mcc51) keeps code that runs often fast, and makes the rest small. `pqmk profile` finds out which code that is: it builds the firmware, runs it in the [keebsim](https://github.com/postqmk/keebsim) simulator while idle, typing and showing each lighting effect, and stores the result next to the keyboard as `mcc51.profile`.
+
+    pqmk profile -kb royal_kludge/rk87/sink87g_rgb -km default -km wireless -km pqp
+    pqmk profile -kb royal_kludge/rk87/sink87g_rgb -km default -km wireless -km pqp --compare
+
+Training images can be larger than normal firmware because the compiler disables outlining to count each block separately. On the RK87 and Sink87G, use firmware with the SH68F90 training limit for the full PQP build. If you keep the temporary files with `--keep`, use the training images only in the simulator.
+
+The second command compares flash use and foreground polls per second with and without the stored profile. The Sink87G samples switches separately in an interrupt. If a function has changed, mcc51 reports it and falls back to estimates for that function. Refresh the profile after substantial changes.
+
+Profiling requires mcc51 0.2.0 or later and `keebsim`. Put both on your `PATH` or set `MCC51` and `KEEBSIM` to their executable paths. For a keyboard unknown to keebsim, pass a board file with `--board`. Building with a stored profile only requires the compiler toolchain.
 
 ## Building
 
